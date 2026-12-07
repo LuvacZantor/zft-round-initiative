@@ -1,7 +1,10 @@
 {
   "name": "zft-round-initiative",
-  "version": "13.0.0-dev.6",
+  "version": "14.0.0-dev.2",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test tests/*.test.js", "build": "python3 tools/build.py" }
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "python3 tools/build.py"
+  }
 }

@@ -1,3 +1,5 @@
+> Historical V13 test plan. Current V14 acceptance is in [V14-TESTING.md](V14-TESTING.md). Original unchanged copy is under reference/v13.
+
 # V13 test procedure
 
 Build: `13.0.0-dev.6`. Evidence: locally validated, **not live verified**. Use a copied/backed-up world. Fill in actual Foundry build, D&D5e, Midi-QOL, Combat Carousel and ZFT Tools versions before acceptance. Do not infer V14 support.

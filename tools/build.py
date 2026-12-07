@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = '251a1dbe3e3aedd179b17d7582db183949cb840d'
+BASE = 'a13ee49985cb7895b42d9edfe1f33121412164a6'
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -28,7 +28,9 @@ def validate(root):
     package=json.loads((root/'package.json').read_text())
     assert manifest['id']=='zft-round-initiative'
     assert manifest['version']==package['version']
-    assert manifest['compatibility']=={'minimum':'13','maximum':'13'}
+    assert manifest['compatibility']=={'minimum':'14.371','maximum':'14.999'}
+    assert manifest['relationships']['systems'][0]['compatibility']=={'minimum':'6.1.1','maximum':'6.1.1'}
+    assert 'verified' not in manifest['compatibility']
     assert f'"{manifest["version"]}"' in (root/'scripts/constants.js').read_text()
     for path in root.rglob('*.json'):json.loads(path.read_text())
     js=list(root.rglob('*.js'))
@@ -61,6 +63,9 @@ def validate(root):
     assert not re.search(r'update\s*\(\s*{\s*round\s*:',runtime)
     protected=json.loads((root/'docs/reference/provenance.json').read_text())
     for path,expected in protected['sha256'].items():assert digest(root/path)==expected,f'Protected source changed: {path}'
+    original=json.loads((root/'reference/PROVENANCE.json').read_text())
+    for path,expected in original['sha256'].items():
+        assert digest(root/'reference/v13'/path)==expected,f'Original V13 source changed: {path}'
     license_bytes=(root/'LICENSE').read_bytes()
     blob=hashlib.sha1(b'blob '+str(len(license_bytes)).encode()+b'\0'+license_bytes).hexdigest()
     assert blob=='bd94e2af2e17272c2afb446f315a44926602362c','Original MIT license changed'
@@ -89,21 +94,21 @@ def main():
     test_counts=tests(ROOT)
     def sources(root):return sorted(p for p in root.rglob('*') if p.is_file() and not any(part in {'.git','__pycache__','node_modules','artifacts','build-output','ui-check'} for part in p.relative_to(root).parts))
     source_hashes={str(p.relative_to(ROOT)):digest(p) for p in sources(ROOT) if p!=report_path}
-    git_head=subprocess.run(['git','-C',str(ROOT),'rev-parse','HEAD'],capture_output=True,text=True)
-    source_commit=git_head.stdout.strip() if git_head.returncode==0 else BASE
+    source_commit=BASE
     report={'module':manifest['id'],'version':manifest['version'],'baseline_commit':source_commit,
             'origin_baseline_commit':BASE,
-            'source_state':'Source checkout; inspect PROJECT_STATUS.md and the Git commit for repository provenance',
-            'previous_runtime_zip_sha256':'fa4d89ffc50ec8fd7e3415b4dcd9c0bea594c86a7f8023e6d3d89f7f0691afa7',
+            'source_state':'Local V14 changes based on develop-v14 at baseline_commit; V14 changes not committed to GitHub',
+            'previous_runtime_zip_sha256':'22f04556d5e4e7df27ff2a93e2291cc98dc6207bf8aeea933092caa4adbde6d1',
             'channel':'complete manual extraction ZIP; one module-id wrapper',
             'evidence':'locally-validated; no Foundry runtime acceptance',
             'static':static,'tests':test_counts,'extracted_zip_tests':'same suite must pass; build fails otherwise',
-            'browser_ui':'NOT TESTED: Chromium local socket creation denied',
-            'live_versions':'Not inspected; record actual V13/D&D5e/Midi-QOL/Carousel/Tools versions during acceptance',
+            'browser_ui':json.loads((ROOT/'docs/validation/browser-check.json').read_text()),
+            'live_versions':'Target Core 14.371 / D&D5e 6.1.1; actual Round Initiative installation and live acceptance not observed',
             'source_sha256':source_hashes,
             'hash_scope':'All source files except this generated report, to avoid self-hashing',
             'file_classification':{'scripts/':'RUNTIME-REQUIRED','templates/':'RUNTIME-REQUIRED','styles/':'RUNTIME-REQUIRED',
-                                   'docs/reference/':'PROTECTED-REFERENCE','tests/':'SOURCE-ONLY (included)','tools/':'SOURCE-ONLY (included)',
+                                   'docs/reference/':'PROTECTED-REFERENCE','reference/v13/':'PROTECTED-REFERENCE (original complete source)',
+                                   'tests/':'SOURCE-ONLY (included)','tools/':'SOURCE-ONLY (included)',
                                    'world_journals':'MUTABLE-DATA; external to archive; never purge'},
             'github':'Build command makes no GitHub writes; repository checkpoint state is recorded separately'}
     report_path.write_text(json.dumps(report,indent=2)+'\n')
@@ -126,6 +131,7 @@ def main():
             assert extracted_tests==test_counts
             assert extracted_static==static
     receipt={'archive':archive.name,'sha256':digest(archive),'files':len(paths),'bytes':archive.stat().st_size,
+             'baseline_commit':BASE,'archive_files':names,'source_sha256':source_hashes,
              'version':manifest['version'],'tests':test_counts,'extracted_zip_tests':extracted_tests,
              'static':static,'zip_crc':'PASS','duplicate_paths':0,'github':'unchanged'}
     (output/(archive.stem+'-receipt.json')).write_text(json.dumps(receipt,indent=2)+'\n')

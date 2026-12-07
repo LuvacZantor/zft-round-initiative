@@ -90,7 +90,7 @@ export class RoundService {
       }
       if (combatant.initiative === initiative) return false;
       this.assertGM();
-      // V13's public API preserves the current combatant while re-sorting.
+      // V14's public API preserves the current combatant while re-sorting.
       // No snapshot/history writes or movement-history calls belong here.
       await combat.setInitiative(combatantId, initiative);
       return true;

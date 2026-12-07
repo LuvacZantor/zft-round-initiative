@@ -34,7 +34,7 @@ export function fakeCombat({ round = 1, id = "combat-a" } = {}) {
       return updates;
     },
     async setInitiative(id, initiative) {
-      // Public V13 contract stub, not Foundry's actual lifecycle implementation.
+      // Public V14 contract stub, not Foundry's actual lifecycle implementation.
       const current = this.combatant?.id;
       this.writes.push({ kind: "setInitiative", id, initiative });
       this.combatants.get(id).initiative = initiative;
@@ -74,5 +74,6 @@ export function setup(combat = fakeCombat(), overrides = {}) {
       return journal;
     }
   };
+  game.journal.documentClass = globalThis.JournalEntry;
   return { combat, settings, ID };
 }

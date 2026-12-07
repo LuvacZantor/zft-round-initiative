@@ -39,8 +39,10 @@ export class HistoryStore {
     if (!journal) {
       const ownership = { default: 0 };
       for (const user of game.users) if (!user.isGM) ownership[user.id] = 0;
-      journal = await JournalEntry.create({ name: `Round Initiative: ${record.name}`, ownership,
-        pages: [], flags: { [ID]: { record: copy(record) } } });
+      // This is private backing storage. Core and journal integrations must
+      // not open a document sheet merely because a round action creates it.
+      journal = await game.journal.documentClass.create({ name: `Round Initiative: ${record.name}`, ownership,
+        pages: [], flags: { [ID]: { record: copy(record) } } }, { render: false, renderSheet: false });
     } else {
       // Recheck that no caller changes an existing protected baseline.
       const previous = journal.getFlag(ID, "record");

@@ -1,3 +1,22 @@
+# Current correction
+
+## 14.0.0-dev.2
+
+- Creates private initiative storage with render:false and renderSheet:false so Monk's Enhanced Journal does not open it automatically.
+- Preserves journal IDs, snapshots, settings, permissions, round controls and history access.
+- Adds quiet-creation regressions and source-backed lifecycle evidence. Live popup retest pending; GitHub unchanged.
+
+# V14 local candidate
+
+## 14.0.0-dev.1
+
+- Targets the independent Core 14.371 / D&D5e 6.1.1 lab.
+- Uses the configured journal document class for private initiative history.
+- Preserves the complete V13 source, compact tracker, manual round workflow, immutable snapshots, recovery, settings, original macros and optional Combat Log names.
+- Adds V14 regression/acceptance checks and complete package provenance. Live acceptance pending; GitHub unchanged.
+
+Historical changelog is preserved verbatim under reference/v13/CHANGELOG.md.
+
 # Changelog
 
 ## Repository checkpoint, November 22, 2026

@@ -2,14 +2,39 @@
   "id": "zft-round-initiative",
   "title": "ZFT Round Initiative",
   "description": "Manual round prompts, protected starting initiative snapshots, and current-round recovery using the existing combat tracker.",
-  "version": "13.0.0-dev.6",
-  "compatibility": { "minimum": "13", "maximum": "13" },
-  "authors": [{ "name": "Zantor's Realms" }],
+  "version": "14.0.0-dev.2",
+  "compatibility": {
+    "minimum": "14.371",
+    "maximum": "14.999"
+  },
+  "authors": [
+    {
+      "name": "Zantor's Realms"
+    }
+  ],
   "url": "https://github.com/LuvacZantor/zft-round-initiative",
   "relationships": {
-    "systems": [{ "id": "dnd5e", "type": "system" }],
-    "recommends": [{ "id": "zft-tools", "type": "module" }]
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.1",
+          "maximum": "6.1.1"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "zft-tools",
+        "type": "module"
+      }
+    ]
   },
-  "esmodules": ["scripts/main.js"],
-  "styles": ["styles/round-initiative.css"]
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/round-initiative.css"
+  ]
 }

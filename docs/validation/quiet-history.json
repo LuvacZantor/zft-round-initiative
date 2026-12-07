@@ -1,0 +1,12 @@
+{
+  "issue": "Private initiative backing journal opens during first Request Initiative",
+  "observed_in": "Owner screenshot and console; Core 14.371 / D&D5e 6.1.1 / Round Initiative 14.0.0-dev.1",
+  "upstream_repository": "ironmonk108/monks-enhanced-journal",
+  "upstream_path": "monks-enhanced-journal.js",
+  "upstream_blob": "2a572b659503b5b9dd00c5226aad8c6c50aa40d3",
+  "local_actual_wrapper_check": "PASS with narrow mocks; no native Foundry renderer/server",
+  "quiet_creation": "render:false and renderSheet:false",
+  "private_record_persisted": true,
+  "live_dev2_retest": "NOT TESTED",
+  "github": "unchanged"
+}

@@ -6,7 +6,7 @@ import { RoundService } from "../scripts/service.js";
 
 let dialogResult = false, dialogOptions;
 class ApplicationStub {
-  _canRender() { return undefined; } // V13's permitted-render contract.
+  _canRender() { return undefined; } // V14's permitted-render contract.
   async _prepareContext() { return {}; }
   async render() { return this; }
 }
@@ -16,7 +16,7 @@ globalThis.foundry = { applications: { api: {
 } }, utils: { escapeHTML: text => text.replaceAll("<", "&lt;").replaceAll(">", "&gt;") } };
 const { RoundControls, HistoryView, confirmAction } = await import("../scripts/ui.js");
 
-test("GM controls respect V13's void/false rendering contract", () => {
+test("GM controls respect V14's void/false rendering contract", () => {
   setup();
   const panel = new RoundControls({}, () => {});
   assert.notEqual(panel._canRender({}), false);
