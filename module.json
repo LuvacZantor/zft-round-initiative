@@ -20,7 +20,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "6.1.1",
-          "maximum": "6.1.1"
+          "maximum": "6.1.2"
         }
       }
     ],
